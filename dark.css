@@ -1,0 +1,34 @@
+:root {
+    --primary-color: #6366f1; /* Indigo Lighter */
+    --primary-rgb: 99, 102, 241;
+    --primary-hover: #4f46e5;
+    
+    --background-color: #0f172a; /* Slate 900 */
+    --card-bg: #1e293b; /* Slate 800 */
+    --nav-bg: rgba(30, 41, 59, 0.9);
+    
+    --text-color: #f3f4f6;
+    --text-muted: #9ca3af;
+    
+    --border-color: #334155;
+    --input-bg: #0f172a;
+    --hover-bg: #334155;
+    
+    --secondary-bg: #1e293b;
+    --item-bg: #1e293b;
+    
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+}
+
+.welcome-section, .form-section, .summary-card, .form-card, .navbar {
+    background: var(--card-bg);
+}
+
+.summary-amount {
+    color: #818cf8;
+}

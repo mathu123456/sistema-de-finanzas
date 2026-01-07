@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Finanzas Personales</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/light.css" id="theme-link">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <h2>Finanzas Personales</h2>
+            <div class="nav-actions">
+                <span id="user-info"></span>
+                <button id="theme-toggle" class="btn-icon">🌙</button>
+                <button id="logout-btn" class="btn btn-secondary">Salir</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Panel izquierdo -->
+        <aside class="sidebar">
+            <button class="menu-btn active" data-section="expenses">💰 Gastos</button>
+            <button class="menu-btn" data-section="budgets">💳 Presupuestos</button>
+            <button class="menu-btn" data-section="reports">📊 Reportes</button>
+            <button class="menu-btn" data-section="settings">⚙️ Configuración</button>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <!-- Sección: Gastos -->
+            <section id="section-expenses" class="content-section active">
+                <h2>Registro de Gastos</h2>
+                
+                <div class="summary-card">
+                    <h3>Resumen de Hoy</h3>
+                    <div id="today-summary">
+                        <p class="summary-amount">Cargando...</p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <h3>Registrar Nuevo Gasto</h3>
+                    <form id="expense-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amount">Monto</label>
+                                <input type="number" id="amount" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="currency">Moneda</label>
+                                <select id="currency" required></select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category">Categoría</label>
+                            <select id="category" required></select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="note">Nota (Opcional)</label>
+                            <input type="text" id="note">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Guardar Gasto</button>
+                    </form>
+                </div>
+
+                <div class="expenses-list">
+                    <h3>Gastos Recientes</h3>
+                    <div class="filters">
+                        <input type="date" id="filter-start">
+                        <input type="date" id="filter-end">
+                        <button id="filter-btn" class="btn btn-secondary">Filtrar</button>
+                    </div>
+                    <div id="expenses-container"></div>
+                </div>
+            </section>
+
+            <!-- Sección: Presupuestos -->
+            <section id="section-budgets" class="content-section">
+                <h2>Presupuestos Mensuales</h2>
+                
+                <div id="budgets-status"></div>
+
+                <div class="form-card">
+                    <h3>Crear/Editar Presupuesto</h3>
+                    <form id="budget-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="budget-amount">Monto</label>
+                                <input type="number" id="budget-amount" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="budget-category">Categoría</label>
+                                <select id="budget-category">
+                                    <option value="">Global (Todo)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="budget-month">Mes</label>
+                                <select id="budget-month"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="budget-year">Año</label>
+                                <input type="number" id="budget-year" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Guardar Presupuesto</button>
+                    </form>
+                </div>
+
+                <div id="budgets-list"></div>
+            </section>
+
+            <!-- Sección: Reportes -->
+            <section id="section-reports" class="content-section">
+                <h2>Reportes y Análisis</h2>
+                
+                <div class="summary-card">
+                    <h3>Reporte Comparativo</h3>
+                    <div id="comparative-report"></div>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Gastos por Categoría</h3>
+                    <div id="category-summary"></div>
+                </div>
+
+                <div class="export-section">
+                    <h3>Exportar Datos</h3>
+                    <div class="form-row">
+                        <input type="date" id="export-start">
+                        <input type="date" id="export-end">
+                    </div>
+                    <div class="form-row">
+                        <button id="export-pdf" class="btn btn-secondary">📄 Exportar PDF</button>
+                        <button id="export-excel" class="btn btn-secondary">📊 Exportar Excel</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección: Configuración -->
+            <section id="section-settings" class="content-section">
+                <h2>Configuración</h2>
+                
+                <div class="form-card">
+                    <h3>Perfil de Usuario</h3>
+                    <form id="user-settings-form">
+                        <div class="form-group">
+                            <label for="settings-currency">Moneda Principal</label>
+                            <select id="settings-currency"></select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="settings-daily-limit">Límite Diario</label>
+                            <input type="number" id="settings-daily-limit" step="0.01">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>Alertas y Notificaciones</h3>
+                    <form id="alerts-settings-form">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="alerts-enabled">
+                                Activar alertas periódicas
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="alert-frequency">Frecuencia (minutos)</label>
+                            <input type="number" id="alert-frequency" min="30">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="alert-start">Hora inicio</label>
+                                <input type="number" id="alert-start" min="0" max="23">
+                            </div>
+                            <div class="form-group">
+                                <label for="alert-end">Hora fin</label>
+                                <input type="number" id="alert-end" min="0" max="23">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Guardar Configuración</button>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>Categorías</h3>
+                    <div id="categories-list"></div>
+                    <form id="category-form">
+                        <div class="form-group">
+                            <label for="new-category">Nueva Categoría</label>
+                            <input type="text" id="new-category" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Agregar Categoría</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/expenses.js"></script>
+    <script src="js/budgets.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/notifications.js"></script>
+    <script>
+        // Verificar autenticación
+        if (!auth.isAuthenticated()) {
+            window.location.href = 'login.html';
+        }
+
+        // Navegación entre secciones
+        const menuButtons = document.querySelectorAll('.menu-btn');
+        const sections = document.querySelectorAll('.content-section');
+
+        menuButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sectionName = btn.dataset.section;
+                
+                menuButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                sections.forEach(s => s.classList.remove('active'));
+                document.getElementById(`section-${sectionName}`).classList.add('active');
+            });
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeLink = document.getElementById('theme-link');
+        
+        let currentTheme = localStorage.getItem('theme') || 'light';
+        themeLink.href = `css/${currentTheme}.css`;
+        themeToggle.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+
+        themeToggle.addEventListener('click', () => {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            themeLink.href = `css/${currentTheme}.css`;
+            themeToggle.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+            localStorage.setItem('theme', currentTheme);
+            
+            // Actualizar en servidor
+            api.put('/users/settings', { theme: currentTheme }).catch(console.error);
+        });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            auth.logout();
+            window.location.href = 'login.html';
+        });
+
+        // Cargar información del usuario
+        async function loadUserInfo() {
+            try {
+                const user = await api.get('/users/me');
+                document.getElementById('user-info').textContent = `👤 ${user.username}`;
+            } catch (error) {
+                console.error('Error cargando usuario:', error);
+            }
+        }
+
+        // Inicializar
+        loadUserInfo();
+    </script>
+</body>
+</html>

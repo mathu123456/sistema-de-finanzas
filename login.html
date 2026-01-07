@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Finanzas Personales</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/light.css" id="theme-link">
+</head>
+<body>
+    <div class="container">
+        <div class="form-section">
+            <h1>Iniciar Sesión</h1>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" required autofocus>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Ingresar</button>
+                <a href="index.html" class="btn btn-secondary">Volver</a>
+            </form>
+            
+            <div id="login-message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const loginMessage = document.getElementById('login-message');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const credentials = {
+                username: document.getElementById('username').value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await api.post('/users/login', credentials);
+                
+                if (response.access_token) {
+                    auth.setToken(response.access_token);
+                    loginMessage.textContent = 'Inicio de sesión exitoso. Redirigiendo...';
+                    loginMessage.className = 'message success';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                }
+            } catch (error) {
+                loginMessage.textContent = error.message || 'Error al iniciar sesión';
+                loginMessage.className = 'message error';
+            }
+        });
+    </script>
+</body>
+</html>

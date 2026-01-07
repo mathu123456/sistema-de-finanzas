@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Finanzas - Tu control inteligente</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/light.css" id="theme-link">
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-section">
+            <div style="font-size: 3rem; margin-bottom: 10px;">✨</div>
+            <h1>Nova Finanzas</h1>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">
+                Domina tu dinero con elegancia y simplicidad.
+            </p>
+            
+            <div class="buttons">
+                <a href="login.html" class="btn btn-primary">Iniciar Sesión</a>
+                <button id="showRegister" class="btn btn-secondary">Crear Cuenta</button>
+            </div>
+        </div>
+
+        <div id="registerForm" class="form-section" style="display: none;">
+            <h2>Crear Nueva Cuenta</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="reg-username">Nombre de Usuario</label>
+                    <input type="text" id="reg-username" required placeholder="Ej. juanperez">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-email">Correo Electrónico</label>
+                    <input type="email" id="reg-email" required placeholder="correo@ejemplo.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-password">Contraseña</label>
+                    <input type="password" id="reg-password" required placeholder="••••••••">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-currency">Moneda</label>
+                        <select id="reg-currency">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="MXN">MXN ($)</option>
+                            <option value="COP">COP ($)</option>
+                            <option value="ARS">ARS ($)</option>
+                            <option value="CLP">CLP ($)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-daily-limit">Límite Diario</label>
+                        <input type="number" id="reg-daily-limit" step="0.01" min="0" placeholder="Opcional">
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button type="submit" class="btn btn-primary">Registrarse</button>
+                    <button type="button" id="backToWelcome" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </form>
+            <div id="register-message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Mismo script de lógica original
+        const showRegisterBtn = document.getElementById('showRegister');
+        const registerFormDiv = document.getElementById('registerForm');
+        const welcomeSection = document.querySelector('.welcome-section');
+        const backToWelcomeBtn = document.getElementById('backToWelcome');
+        const registerForm = document.getElementById('register-form');
+        const registerMessage = document.getElementById('register-message');
+
+        showRegisterBtn.addEventListener('click', () => {
+            welcomeSection.style.display = 'none';
+            registerFormDiv.style.display = 'block';
+        });
+
+        backToWelcomeBtn.addEventListener('click', () => {
+            registerFormDiv.style.display = 'none';
+            welcomeSection.style.display = 'block';
+            registerForm.reset();
+            registerMessage.style.display = 'none';
+        });
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userData = {
+                username: document.getElementById('reg-username').value,
+                email: document.getElementById('reg-email').value,
+                password: document.getElementById('reg-password').value,
+                currency: document.getElementById('reg-currency').value,
+                daily_limit: parseFloat(document.getElementById('reg-daily-limit').value) || 0
+            };
+
+            try {
+                await api.post('/users/register', userData);
+                registerMessage.textContent = '¡Cuenta creada! Redirigiendo...';
+                registerMessage.className = 'message success';
+                registerMessage.style.display = 'block';
+                setTimeout(() => window.location.href = 'login.html', 1500);
+            } catch (error) {
+                registerMessage.textContent = error.message || 'Error al registrar';
+                registerMessage.className = 'message error';
+                registerMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
